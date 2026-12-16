@@ -1,0 +1,80 @@
+:root {
+  --color-azul: #0284c7;
+  --color-verde: #059669;
+  --color-actual: var(--color-azul);
+  --color-secundario: var(--color-verde);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #061826, var(--color-actual), var(--color-secundario), #042f2e);
+  background-size: 300% 300%;
+  animation: gradientBG 14s ease infinite;
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: all 0.6s ease;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Efecto Cristal (Glassmorphism) */
+.glass {
+  background: rgba(10, 25, 35, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Animaciones flotantes para sus personajes y animales */
+.float-slow {
+  animation: float 5.5s ease-in-out infinite;
+}
+.float-fast {
+  animation: float 4s ease-in-out infinite reverse;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+/* Tarjetas que se voltean (Flip Cards) */
+.flip-card {
+  perspective: 1000px;
+  height: 145px;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem;
+  border-radius: 20px;
+}
+.flip-card-back {
+  transform: rotateY(180deg);
+  background: rgba(16, 185, 129, 0.25);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+}
