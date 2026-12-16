@@ -158,7 +158,7 @@ function enviarWhatsApp() {
 
   const texto = `💙💚 *Mis respuestas de tu regalo:*%0A%0A` +
                 `*1. Algo que quiero que siempre recuerdes:* ${r1 || '-'}%0A` +
-                `*2. Próxima salida ideal:* ${r2 || '-'}%0A` +
+                `*2. que soy para ti:* ${r2 || '-'}%0A` +
                 `*3. Nota para ti:* ${r3 || '-'}`;
 
   window.open(`https://wa.me/${MI_WHATSAPP}?text=${texto}`, '_blank');
