@@ -1,40 +1,41 @@
 /* ==========================================
    1. ZONA DE PERSONALIZACIÓN (EDITA AQUÍ)
    ========================================== */
-const CLAVE_SECRETA = "2410"; // Clave para entrar
-const FECHA_INICIO = "2026-10-24T00:00:00"; // Fecha en que empezaron (AAAA-MM-DDTHH:MM:SS)
-const MI_WHATSAPP = "525512345678"; // Pon tu número con 52 al inicio (sin espacios ni +)
+const CLAVE_SECRETA = "261026"; // Clave para entrar
+const FECHA_INICIO = "2026-10-26T00:00:00"; // Fecha en que empezaron (AAAA-MM-DDTHH:MM:SS)
+const MI_WHATSAPP = "525615010968"; // Pon tu número con 52 al inicio (sin espacios ni +)
 
 // Lo que TÚ sabes de ELLA (Puedes agregar más bloques copiando el formato)
 const cosasDeElla = [
   { titulo: "Colores Favs", icono: "💙💚", dato: "El azul y el verde (¡la mejor combinación!)" },
-  { titulo: "Team Marvel", icono: "⚡", dato: "Loki, Doctor Doom y Iron Man" },
+  { titulo: "Team Marvel", icono: "⚡", dato: "Loki tu segundo novio jijiji" },
   { titulo: "Animales Favs", icono: "🐶🐰", dato: "Los perritos y los conejos" },
-  { titulo: "Su Antojo Top", icono: "🍫", dato: "Aquí escribe su comida, dulce o bebida favorita" },
-  { titulo: "Su Canción", icono: "🎧", dato: "Aquí escribe una canción que le encante" },
-  { titulo: "Lo que más me gusta", icono: "✨", dato: "Su sonrisa y cómo me hace sentir" }
+  { titulo: "Cantantes Favs", icono: "🎧", dato: "paulo londra y duki" },
+  { titulo: "Cumple", icono: "🎂", dato: "12 abril" },
+  { titulo: "dep fav", icono: "🏐", dato: "voleibol" },
+  { titulo: "Novio", icono: "✨", dato: "Yo iñaki jiji" }
 ];
 
 // Preguntas del Quiz sobre TI (Lo que ELLA debe saber de ti)
 const preguntasQuiz = [
   {
-    pregunta: "¿Cuál es mi comida favorita cuando salimos?",
-    opciones: ["Tacos al pastor", "Pizza", "Hamburguesas", "Sushi"],
-    correcta: 0 // 0 = primera opción, 1 = segunda, 2 = tercera, 3 = cuarta
+    pregunta: "¿Color fav?",
+    opciones: ["azul", "morado", "rosa", "rojo"],
+    correcta: 2 // 0 = primera opción, 1 = segunda, 2 = tercera, 3 = cuarta
   },
   {
-    pregunta: "¿Qué me gusta hacer en mis tiempos libres?",
-    opciones: ["Dormir todo el día", "Armar proyectos de electrónica y nadar", "Ver novelas", "Jugar fútbol"],
-    correcta: 1
+    pregunta: "¿Deporte favorito?",
+    opciones: ["futbool", "basqet", "voolei", "natacion"],
+    correcta: 3
   },
   {
-    pregunta: "¿Cuáles son mis colores favoritos?",
-    opciones: ["Amarillo y rosa", "Negro y rojo", "Morado y naranja", "Blanco y gris"],
-    correcta: 1
+    pregunta: "¿Serie favorita?",
+    opciones: ["flash", "arow", "strenger tings", "dragon ball"],
+    correcta: 0
   },
   {
-    pregunta: "¿Qué pensé la primera vez que hablamos bien?",
-    opciones: ["Que eras muy seria", "Que me caías súper bien y eras muy linda", "No me acuerdo", "Que eras bien enojona"],
+    pregunta: "¿animal fav?",
+    opciones: ["perro", "ajolote", "gato", "tortuga"],
     correcta: 1
   }
 ];
