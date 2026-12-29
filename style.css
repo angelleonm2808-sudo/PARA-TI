@@ -94,3 +94,48 @@ body {
   object-fit: cover;
   border-radius: 6px;
 }
+
+/* Caja de Regalo Animada */
+.gift-box {
+  width: 110px;
+  height: 110px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 5.5rem;
+  line-height: 1;
+}
+
+.gift-lid {
+  font-size: 3.8rem;
+  position: absolute;
+  top: -15px;
+  animation: giftBounce 2s infinite ease-in-out;
+}
+
+.gift-body {
+  font-size: 5rem;
+}
+
+@keyframes giftBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(4deg); }
+}
+
+/* Animación de entrada para la carta */
+.animate-fade-in {
+  animation: fadeInLetter 0.8s ease-out forwards;
+}
+
+@keyframes fadeInLetter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
