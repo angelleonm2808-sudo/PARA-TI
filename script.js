@@ -163,3 +163,40 @@ function enviarWhatsApp() {
 
   window.open(`https://wa.me/${MI_WHATSAPP}?text=${texto}`, '_blank');
 }
+
+/* ==========================================
+   3. REGALO DE AÑO NUEVO (BLOQUEADO HASTA 2027)
+   ========================================== */
+const FECHA_ANO_NUEVO = new Date("2027-01-01T00:00:00").getTime();
+let nyCelebrado = false;
+
+function actualizarAnoNuevo() {
+  const ahora = new Date().getTime();
+  const falta = FECHA_ANO_NUEVO - ahora;
+
+  const lockedDiv = document.getElementById('ny-locked');
+  const unlockedDiv = document.getElementById('ny-unlocked');
+
+  if (!lockedDiv || !unlockedDiv) return;
+
+  if (falta <= 0) {
+    lockedDiv.classList.add('hidden');
+    unlockedDiv.classList.remove('hidden');
+    if (!nyCelebrado) {
+      nyCelebrado = true;
+      lanzarFuegos();
+    }
+  } else {
+    document.getElementById('ny-days').innerText = Math.floor(falta / (1000 * 60 * 60 * 24));
+    document.getElementById('ny-hours').innerText = Math.floor((falta / (1000 * 60 * 60)) % 24);
+    document.getElementById('ny-mins').innerText = Math.floor((falta / 1000 / 60) % 60);
+    document.getElementById('ny-secs').innerText = Math.floor((falta / 1000) % 60);
+  }
+}
+
+function lanzarFuegos() {
+  confetti({ particleCount: 120, spread: 80, colors: ['#0284c7', '#10b981', '#ffffff', '#facc15'], origin: { y: 0.6 } });
+}
+
+setInterval(actualizarAnoNuevo, 1000);
+actualizarAnoNuevo();
