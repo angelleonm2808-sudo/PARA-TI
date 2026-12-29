@@ -78,3 +78,19 @@ body {
   background: rgba(16, 185, 129, 0.25);
   border: 1px solid rgba(52, 211, 153, 0.4);
 }
+
+/* Estilo Polaroid para las fotos */
+.polaroid {
+  background: #ffffff;
+  padding: 8px 8px 12px 8px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
