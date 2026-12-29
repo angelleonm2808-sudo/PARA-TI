@@ -177,6 +177,7 @@ loadQuestion();
   window.open("https://wa.me/" + MI_WHATSAPP + "?text=" + texto, "_blank");
 }
 
+
 /* ==========================================
    3. REGALO DE AÑO NUEVO (BLOQUEADO HASTA 2027)
    ========================================== */
