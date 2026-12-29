@@ -33,11 +33,11 @@
       <div class="text-5xl mb-3">💚💙</div>
       <h1 class="text-2xl font-bold mb-2">Acceso Exclusivo</h1>
       <p class="text-sm text-gray-200 mb-6">Escribe nuestra palabra clave o fecha especial para abrir tu regalo:</p>
-      
-      <input type="text" id="secret-input" placeholder="Escribe la clave..." 
+
+      <input type="text" id="secret-input" placeholder="Escribe la clave..."
         class="w-full px-4 py-3 rounded-xl bg-white/15 text-white placeholder-gray-300 text-center font-semibold outline-none focus:ring-2 focus:ring-emerald-400 mb-4">
-      
-      <button onclick="checkPassword()" 
+
+      <button onclick="checkPassword()"
         class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 text-white font-bold shadow-lg active:scale-95 transition">
         Desbloquear ✨
       </button>
@@ -77,4 +77,149 @@
         <h3 class="text-lg font-bold">🧠 Lo que yo sé de ti</h3>
         <p class="text-xs text-gray-200">Toca cada tarjeta para descubrirlo</p>
       </div>
-      <div class="grid grid
+      <div class="grid grid-cols-2 gap-3" id="facts-grid"></div>
+    </section>
+
+    <!-- SECCIÓN 2: QUIZ - LO QUE TÚ SABES DE MÍ -->
+    <section class="glass p-6 space-y-4">
+      <div>
+        <span class="text-xs bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 px-2.5 py-1 rounded-full font-semibold">Reto Interactivo</span>
+        <h3 class="text-lg font-bold mt-2">🎯 ¿Cuánto sabes de mí?</h3>
+        <p class="text-xs text-gray-200">Responde bien para desbloquear tu recompensa.</p>
+      </div>
+
+      <div id="quiz-container">
+        <p id="question-text" class="font-semibold text-sm mb-4">Cargando pregunta...</p>
+        <div id="options-container" class="space-y-2.5"></div>
+        <p id="quiz-progress" class="text-xs text-right text-sky-200 mt-4">Pregunta 1 de 4</p>
+      </div>
+
+      <!-- Resultado del Quiz -->
+      <div id="quiz-result" class="hidden text-center py-4 space-y-3">
+        <div class="text-5xl">🏆</div>
+        <h4 class="text-xl font-bold text-emerald-300">¡Prueba Superada!</h4>
+        <p class="text-sm text-gray-200" id="score-desc"></p>
+        <div class="bg-gradient-to-r from-sky-500/20 to-emerald-500/20 p-4 rounded-2xl border border-dashed border-emerald-300 mt-3">
+          <p class="text-xs uppercase tracking-wider text-emerald-200">🎟️ Cupón Desbloqueado</p>
+          <p class="font-bold text-base mt-1">Vale por un beso pro cuando nos veamos 💙💚</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: TU TURNO (PARA QUE ELLA RESPONDA Y TE LO MANDE) -->
+    <section class="glass p-6 space-y-4">
+      <div>
+        <h3 class="text-lg font-bold">💌 Ahora te toca a ti</h3>
+        <p class="text-xs text-gray-200">Responde esto para que yo lo guarde siempre:</p>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-sky-200 font-semibold mb-1">1. ¿Qué es algo que quieres que siempre recuerde de ti?</label>
+          <input type="text" id="ans-1" placeholder="Escribe aquí..." class="w-full px-3 py-2.5 rounded-xl bg-white/10 text-white placeholder-gray-400 outline-none focus:ring-1 focus:ring-emerald-400">
+        </div>
+        <div>
+          <label class="block text-sky-200 font-semibold mb-1">2. ¿Qué es lo que te atrojo de mi?</label>
+          <input type="text" id="ans-2" placeholder="Escribe aquí..." class="w-full px-3 py-2.5 rounded-xl bg-white/10 text-white placeholder-gray-400 outline-none focus:ring-1 focus:ring-emerald-400">
+        </div>
+        <div>
+          <label class="block text-sky-200 font-semibold mb-1">3. Déjame una nota o mensaje secreto:</label>
+          <textarea id="ans-3" rows="2" placeholder="Lo que quieras decirme..." class="w-full px-3 py-2.5 rounded-xl bg-white/10 text-white placeholder-gray-400 outline-none focus:ring-1 focus:ring-emerald-400"></textarea>
+        </div>
+      </div>
+
+      <button onclick="enviarWhatsApp()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-bold text-sm shadow-lg active:scale-95 transition">
+        Enviarte mis respuestas 📲
+      </button>
+    </section>
+
+    <!-- SECCIÓN 4: NUESTRAS FOTOS (ELLA, YO Y JUNTOS) -->
+    <section class="glass p-5 space-y-4">
+      <div class="text-center">
+        <h3 class="text-lg font-bold">📸 Nosotros</h3>
+        <p class="text-xs text-sky-200">Una tuya, una mía y una juntos</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="polaroid">
+          <img src="ella.jpg" alt="Ella" onerror="this.src='https://via.placeholder.com/300x300/0284c7/ffffff?text=Ella'">
+          <p class="text-xs font-semibold text-gray-800 mt-2">Tú 💙</p>
+        </div>
+
+        <div class="polaroid">
+          <img src="yo.jpg" alt="Yo" onerror="this.src='https://via.placeholder.com/300x300/059669/ffffff?text=Yo'">
+          <p class="text-xs font-semibold text-gray-800 mt-2">Yo 💚</p>
+        </div>
+      </div>
+
+      <div class="polaroid">
+        <img src="juntos.jpg" alt="Juntos" onerror="this.src='https://via.placeholder.com/600x380/042f2e/ffffff?text=Nosotros'">
+        <p class="text-xs font-semibold text-gray-800 mt-2">Nosotros 💙💚</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: REGALO DE AÑO NUEVO (EXPERIENCIA INTERACTIVA) -->
+    <section class="glass p-6 text-center space-y-4 border border-emerald-400/30 overflow-hidden relative">
+      <div>
+        <span class="text-xs bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 px-2.5 py-1 rounded-full font-semibold">Regalo Especial 🎆</span>
+        <h3 class="text-lg font-bold mt-2">✨ Cápsula de Año Nuevo 2027</h3>
+      </div>
+
+      <div id="ny-locked" class="space-y-4">
+        <div class="text-5xl animate-bounce">🔒🎁</div>
+        <p class="text-xs text-gray-200">Este regalo está sellado mágicamente. Se abrirá exactamente el <strong>1 de enero de 2027</strong>:</p>
+        <div class="grid grid-cols-4 gap-2 text-center pt-1">
+          <div class="bg-white/10 rounded-xl p-2 border border-white/10"><span id="ny-days" class="text-lg font-bold block text-emerald-300">0</span><span class="text-[10px]">Días</span></div>
+          <div class="bg-white/10 rounded-xl p-2 border border-white/10"><span id="ny-hours" class="text-lg font-bold block text-sky-300">0</span><span class="text-[10px]">Horas</span></div>
+          <div class="bg-white/10 rounded-xl p-2 border border-white/10"><span id="ny-mins" class="text-lg font-bold block text-emerald-300">0</span><span class="text-[10px]">Min</span></div>
+          <div class="bg-white/10 rounded-xl p-2 border border-white/10"><span id="ny-secs" class="text-lg font-bold block text-sky-300">0</span><span class="text-[10px]">Seg</span></div>
+        </div>
+      </div>
+
+      <div id="ny-gift-box-container" class="hidden py-4 space-y-3">
+        <p class="text-xs text-emerald-200 font-semibold animate-pulse">¡YA LLEGÓ EL MOMENTO! 🕛</p>
+        <p class="text-sm font-bold text-white">Tienes un regalo esperándote</p>
+        <div onclick="abrirCajaRegalo()" class="gift-box mx-auto cursor-pointer my-6 active:scale-95 transition transform duration-300">
+          <div class="gift-lid">🎀</div>
+          <div class="gift-body">🎁</div>
+        </div>
+        <p class="text-xs text-emerald-300 italic">Toca el regalo para abrirlo ✨</p>
+      </div>
+
+      <div id="ny-unlocked" class="hidden space-y-4 text-left animate-fade-in">
+        <div class="text-center">
+          <div class="text-4xl">🥂🎉✨</div>
+          <h4 class="text-xl font-extrabold text-emerald-300 mt-1">¡Feliz Año Nuevo 2027!</h4>
+          <p class="text-[10px] text-sky-200 uppercase tracking-widest">31 de diciembre ➔ 1 de enero</p>
+        </div>
+
+        <div class="bg-white/10 p-5 rounded-2xl border border-emerald-300/30 text-gray-100 space-y-3 text-sm leading-relaxed relative overflow-hidden backdrop-blur-md">
+          <div class="absolute top-2 right-2 text-xl opacity-30">💌</div>
+          <p class="font-bold text-emerald-200">Hola, mi amor 💙💚</p>
+          <p>No tienes idea de lo feliz que me hace despedir este año y recibir el 2027 a tu lado. Desde que empezamos el <span class="font-semibold text-emerald-300">26 de octubre</span>, cada día contigo ha sido único, lleno de risas, pláticas y momentos que no cambiaría por nada.</p>
+          <p>Gracias por ser tú, por tu sonrisa, por compartir tus gustos conmigo (¡incluso a Loki!) y por hacerme tan feliz. Prometo que este año nuevo que inicia nos traerá muchas más salidas, risas, música, metas compartidas y momentos inolvidables.</p>
+          <p class="font-bold text-sky-300">Este 2027 es nuestro. Te quiero muchísimo y más de lo que imaginas. ✨</p>
+          <p class="text-right italic font-semibold text-emerald-200">— Con todo mi amor, Iñaki 🍀</p>
+        </div>
+
+        <div class="bg-gradient-to-r from-emerald-500/20 to-sky-500/20 p-4 rounded-xl border border-dashed border-emerald-400 text-center space-y-2">
+          <span class="text-[10px] uppercase tracking-wider bg-emerald-400/20 text-emerald-200 px-2.5 py-0.5 rounded-full font-bold">🎟️ Ticket de Año Nuevo</span>
+          <h5 class="font-bold text-sm text-white">Vale por nuestra primera cita del 2027 ✨</h5>
+          <p class="text-[11px] text-gray-300">¡Tú eliges el lugar, la comida y el plan! Todo va por mi cuenta.</p>
+          <button onclick="canjearRegaloAnoNuevo()" class="w-full mt-2 py-2.5 rounded-lg bg-gradient-to-r from-sky-500 to-emerald-500 text-white font-bold text-xs shadow-md active:scale-95 transition">
+            Canjear y avisarme por WhatsApp 📲
+          </button>
+        </div>
+
+        <button onclick="lanzarFuegos()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs font-semibold active:scale-95 transition text-center">
+          ¡Lanzar fuegos artificiales! 🎆
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Tu JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
