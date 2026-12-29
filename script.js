@@ -158,7 +158,7 @@ function showResults() {
 loadQuestion();
 
 // Enviar respuestas de ella por WhatsApp
- function enviarWhatsApp() {
+function enviarWhatsApp() {
   const r1 = document.getElementById('ans-1').value.trim();
   const r2 = document.getElementById('ans-2').value.trim();
   const r3 = document.getElementById('ans-3').value.trim();
@@ -177,38 +177,67 @@ loadQuestion();
   window.open("https://wa.me/" + MI_WHATSAPP + "?text=" + texto, "_blank");
 }
 
-
 /* ==========================================
-   3. REGALO DE AÑO NUEVO (BLOQUEADO HASTA 2027)
+   3. REGALO DE AÑO NUEVO (INTERACTIVO)
    ========================================== */
 const FECHA_ANO_NUEVO = new Date("2027-01-01T00:00:00").getTime();
-let nyCelebrado = false;
+let regaloAbierto = false;
 
 function actualizarAnoNuevo() {
   const ahora = Date.now();
   const falta = FECHA_ANO_NUEVO - ahora;
 
   const lockedDiv = document.getElementById('ny-locked');
+  const giftContainer = document.getElementById('ny-gift-box-container');
   const unlockedDiv = document.getElementById('ny-unlocked');
-  if (!lockedDiv || !unlockedDiv) return;
+
+  if (!lockedDiv || !giftContainer || !unlockedDiv) return;
 
   if (falta <= 0) {
     lockedDiv.classList.add('hidden');
-    unlockedDiv.classList.remove('hidden');
-    if (!nyCelebrado) {
-      nyCelebrado = true;
-      lanzarFuegos();
+
+    if (!regaloAbierto) {
+      giftContainer.classList.remove('hidden');
+      unlockedDiv.classList.add('hidden');
+    } else {
+      giftContainer.classList.add('hidden');
+      unlockedDiv.classList.remove('hidden');
     }
   } else {
+    lockedDiv.classList.remove('hidden');
+    giftContainer.classList.add('hidden');
+    unlockedDiv.classList.add('hidden');
+
     safeText('ny-days', Math.floor(falta / (1000 * 60 * 60 * 24)));
     safeText('ny-hours', Math.floor((falta / (1000 * 60 * 60)) % 24));
-    safeText('ny-mins', Math.floor((falta / (1000 * 60)) % 60));
+    safeText('ny-mins', Math.floor((falta / 1000 / 60) % 60));
     safeText('ny-secs', Math.floor((falta / 1000) % 60));
   }
 }
 
+function abrirCajaRegalo() {
+  regaloAbierto = true;
+  const giftContainer = document.getElementById('ny-gift-box-container');
+  const unlockedDiv = document.getElementById('ny-unlocked');
+
+  if (giftContainer) giftContainer.classList.add('hidden');
+  if (unlockedDiv) unlockedDiv.classList.remove('hidden');
+
+  lanzarFuegos();
+  setTimeout(lanzarFuegos, 400);
+  setTimeout(lanzarFuegos, 800);
+}
+
 function lanzarFuegos() {
-  confetti({ particleCount: 120, spread: 80, colors: ['#0284c7', '#10b981', '#ffffff', '#facc15'], origin: { y: 0.6 } });
+  confetti({ particleCount: 100, spread: 80, colors: ['#0284c7', '#10b981', '#ffffff', '#facc15'], origin: { y: 0.6 } });
+}
+
+function canjearRegaloAnoNuevo() {
+  const mensaje =
+    "🎆 *¡Canjeé mi regalo de Año Nuevo 2027!* 💙💚%0A%0A" +
+    "🎟️ *Vale por nuestra primera cita del año*%0A%0A" +
+    "¿Cuándo nos vemos para estrenarlo? 🥰";
+  window.open("https://wa.me/" + MI_WHATSAPP + "?text=" + mensaje, "_blank");
 }
 
 // Arrancar ambos contadores al instante y cada segundo
