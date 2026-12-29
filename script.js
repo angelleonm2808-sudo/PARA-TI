@@ -158,7 +158,7 @@ function showResults() {
 loadQuestion();
 
 // Enviar respuestas de ella por WhatsApp
-function enviarWhatsApp() {
+ function enviarWhatsApp() {
   const r1 = document.getElementById('ans-1').value.trim();
   const r2 = document.getElementById('ans-2').value.trim();
   const r3 = document.getElementById('ans-3').value.trim();
@@ -169,12 +169,12 @@ function enviarWhatsApp() {
   }
 
   const texto =
-    `💙💚 *Mis respuestas de tu regalo:*%0A%0A` +
-    `*1. Algo que quiero que siempre recuerdes:* ${r1 || '-'}%0A` +
-    `*2. que soy para ti:* ${r2 || '-'}%0A` +
-    `*3. Nota para ti:* ${r3 || '-'}`;
+    "💙💚 *Mis respuestas de tu regalo:*%0A%0A" +
+    "*1. Algo que quiero que siempre recuerdes:* " + encodeURIComponent(r1 || "-") + "%0A" +
+    "*2. Que soy para ti:* " + encodeURIComponent(r2 || "-") + "%0A" +
+    "*3. Nota para ti:* " + encodeURIComponent(r3 || "-");
 
-  window.open(`https://wa.me/${MI_WHATSAPP}?text=${texto}`, '_blank');
+  window.open("https://wa.me/" + MI_WHATSAPP + "?text=" + texto, "_blank");
 }
 
 /* ==========================================
