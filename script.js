@@ -180,7 +180,7 @@ function enviarWhatsApp() {
 /* ==========================================
    3. REGALO DE AÑO NUEVO (INTERACTIVO)
    ========================================== */
-const FECHA_ANO_NUEVO = new Date("2027-01-01T00:00:00").getTime();
+const FECHA_ANO_NUEVO = new Date("2026-01-01T00:00:00").getTime();
 let regaloAbierto = false;
 
 function actualizarAnoNuevo() {
