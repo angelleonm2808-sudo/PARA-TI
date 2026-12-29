@@ -55,9 +55,12 @@ function checkPassword() {
 }
 
 // Permitir entrar presionando "Enter" en el teclado
-document.getElementById('secret-input').addEventListener('keypress', function (e) {
-  if (e.key === 'Enter') checkPassword();
-});
+const secretInput = document.getElementById('secret-input');
+if (secretInput) {
+  secretInput.addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') checkPassword();
+  });
+}
 
 function setTheme(color) {
   const root = document.documentElement;
@@ -70,38 +73,43 @@ function setTheme(color) {
   }
 }
 
+function safeText(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.innerText = val;
+}
+
 function updateTimer() {
   const start = new Date(FECHA_INICIO).getTime();
-  const now = new Date().getTime();
+  const now = Date.now();
   const diff = now - start;
-  if (diff > 0) {
-    document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
-    document.getElementById('hours').innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    document.getElementById('mins').innerText = Math.floor((diff / 1000 / 60) % 60);
-    document.getElementById('secs').innerText = Math.floor((diff / 1000) % 60);
-  }
+  if (Number.isNaN(start) || diff < 0) return;
+
+  safeText('days', Math.floor(diff / (1000 * 60 * 60 * 24)));
+  safeText('hours', Math.floor((diff / (1000 * 60 * 60)) % 24));
+  safeText('mins', Math.floor((diff / (1000 * 60)) % 60));
+  safeText('secs', Math.floor((diff / 1000) % 60));
 }
-setInterval(updateTimer, 1000);
-updateTimer();
 
 // Generar tarjetas de "Lo que sé de ti"
 const factsGrid = document.getElementById('facts-grid');
-cosasDeElla.forEach(item => {
-  factsGrid.innerHTML += `
-    <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
-      <div class="flip-card-inner">
-        <div class="flip-card-front glass">
-          <span class="text-3xl mb-1">${item.icono}</span>
-          <span class="font-semibold text-xs">${item.titulo}</span>
-          <span class="text-[10px] text-sky-200 mt-1">(Toca para ver)</span>
-        </div>
-        <div class="flip-card-back glass">
-          <p class="text-xs font-medium">${item.dato}</p>
+if (factsGrid) {
+  cosasDeElla.forEach(item => {
+    factsGrid.innerHTML += `
+      <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-card-front glass">
+            <span class="text-3xl mb-1">${item.icono}</span>
+            <span class="font-semibold text-xs">${item.titulo}</span>
+            <span class="text-[10px] text-sky-200 mt-1">(Toca para ver)</span>
+          </div>
+          <div class="flip-card-back glass">
+            <p class="text-xs font-medium">${item.dato}</p>
+          </div>
         </div>
       </div>
-    </div>
-  `;
-});
+    `;
+  });
+}
 
 // Lógica del Quiz
 let currentQ = 0;
@@ -109,9 +117,11 @@ let score = 0;
 
 function loadQuestion() {
   const q = preguntasQuiz[currentQ];
-  document.getElementById('question-text').innerText = q.pregunta;
-  document.getElementById('quiz-progress').innerText = `Pregunta ${currentQ + 1} de ${preguntasQuiz.length}`;
+  if (!q) return;
+  safeText('question-text', q.pregunta);
+  safeText('quiz-progress', `Pregunta ${currentQ + 1} de ${preguntasQuiz.length}`);
   const optsContainer = document.getElementById('options-container');
+  if (!optsContainer) return;
   optsContainer.innerHTML = '';
 
   q.opciones.forEach((opt, index) => {
@@ -137,9 +147,11 @@ function selectAnswer(selectedIndex) {
 }
 
 function showResults() {
-  document.getElementById('quiz-container').classList.add('hidden');
-  document.getElementById('quiz-result').classList.remove('hidden');
-  document.getElementById('score-desc').innerText = `Acertaste ${score} de ${preguntasQuiz.length} preguntas sobre mí.`;
+  const quizContainer = document.getElementById('quiz-container');
+  const quizResult = document.getElementById('quiz-result');
+  if (quizContainer) quizContainer.classList.add('hidden');
+  if (quizResult) quizResult.classList.remove('hidden');
+  safeText('score-desc', `Acertaste ${score} de ${preguntasQuiz.length} preguntas sobre mí.`);
   confetti({ particleCount: 150, spread: 90, colors: ['#0284c7', '#10b981', '#ffffff'], origin: { y: 0.6 } });
 }
 
@@ -156,10 +168,11 @@ function enviarWhatsApp() {
     return;
   }
 
-  const texto = `💙💚 *Mis respuestas de tu regalo:*%0A%0A` +
-                `*1. Algo que quiero que siempre recuerdes:* ${r1 || '-'}%0A` +
-                `*2. que soy para ti:* ${r2 || '-'}%0A` +
-                `*3. Nota para ti:* ${r3 || '-'}`;
+  const texto =
+    `💙💚 *Mis respuestas de tu regalo:*%0A%0A` +
+    `*1. Algo que quiero que siempre recuerdes:* ${r1 || '-'}%0A` +
+    `*2. que soy para ti:* ${r2 || '-'}%0A` +
+    `*3. Nota para ti:* ${r3 || '-'}`;
 
   window.open(`https://wa.me/${MI_WHATSAPP}?text=${texto}`, '_blank');
 }
@@ -171,12 +184,11 @@ const FECHA_ANO_NUEVO = new Date("2027-01-01T00:00:00").getTime();
 let nyCelebrado = false;
 
 function actualizarAnoNuevo() {
-  const ahora = new Date().getTime();
+  const ahora = Date.now();
   const falta = FECHA_ANO_NUEVO - ahora;
 
   const lockedDiv = document.getElementById('ny-locked');
   const unlockedDiv = document.getElementById('ny-unlocked');
-
   if (!lockedDiv || !unlockedDiv) return;
 
   if (falta <= 0) {
@@ -187,10 +199,10 @@ function actualizarAnoNuevo() {
       lanzarFuegos();
     }
   } else {
-    document.getElementById('ny-days').innerText = Math.floor(falta / (1000 * 60 * 60 * 24));
-    document.getElementById('ny-hours').innerText = Math.floor((falta / (1000 * 60 * 60)) % 24);
-    document.getElementById('ny-mins').innerText = Math.floor((falta / 1000 / 60) % 60);
-    document.getElementById('ny-secs').innerText = Math.floor((falta / 1000) % 60);
+    safeText('ny-days', Math.floor(falta / (1000 * 60 * 60 * 24)));
+    safeText('ny-hours', Math.floor((falta / (1000 * 60 * 60)) % 24));
+    safeText('ny-mins', Math.floor((falta / (1000 * 60)) % 60));
+    safeText('ny-secs', Math.floor((falta / 1000) % 60));
   }
 }
 
@@ -198,5 +210,8 @@ function lanzarFuegos() {
   confetti({ particleCount: 120, spread: 80, colors: ['#0284c7', '#10b981', '#ffffff', '#facc15'], origin: { y: 0.6 } });
 }
 
-setInterval(actualizarAnoNuevo, 1000);
+// Arrancar ambos contadores al instante y cada segundo
+updateTimer();
 actualizarAnoNuevo();
+setInterval(updateTimer, 1000);
+setInterval(actualizarAnoNuevo, 1000);
